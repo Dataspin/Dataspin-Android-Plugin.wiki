@@ -33,4 +33,4 @@ GET_ACCOUNTS permisssion is optional. If provided plugin will catch user's email
 
 Once you've done that, you are ready to implement Dataspin features into your game or app.
 
-## Next: [Using Dataspin Analytics SDK](https://github.com/Dataspin/Dataspin_2.0-Unity-Plugin/wiki/Using-Dataspin-Analytics-SDK)
+## Next: [Setting up Dataspin](https://github.com/Dataspin/Dataspin-Android-Plugin/wiki/Setting-up-Dataspin-library)
