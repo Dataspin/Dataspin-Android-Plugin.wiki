@@ -34,6 +34,7 @@ And go do Dependencies tab, Add DataspinAnalyticsSDK.jar by clicking + and selec
 
 After you do that, open your AndroidManifest.xml file and include following permissions. 
 
+```
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.READ_PHONE_STATE" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
