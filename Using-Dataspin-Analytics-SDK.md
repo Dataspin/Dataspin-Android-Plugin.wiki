@@ -57,6 +57,6 @@ public class AnalyticsActivity extends ActionBarActivity implements IDataspinLis
 }
 ```
 
-**It's mandatory to use this function at the beginning of the Dataspin Analytics SDK lifecycle after registering user and before starting session**
+**It's mandatory to do these steps before making an actual connection.
 
 ## Next: [Basic Requests](https://github.com/Dataspin/Dataspin-Android-Plugin/wiki/Basic-Requests)
