@@ -8,7 +8,32 @@
 
 This section will walk you through how to make requests and listen to responses with Dataspin Analytics SDK.
 
-All of the methods listed below are non-static members of the DataspinManager class and should be named in the following pattern: DataspinManager.Instance.MethodName(). These methods can be called in any C# or Javascript script. The DataspinManager class will only be recognized by scripts if DataspinManager exists in the Dataspin/Scripts folder, which will happen by default when you import the Dataspin Analytics SDK assets.
+All of the methods listed below are non-static members of the DataspinManager class and should be called in the following pattern: DataspinManager.Instance().MethodName().
+
+###Starting and creating Dataspin instance
+
+Before making any connections first you have to instantiate instance of DataspinManager class. There are three steps involved in doing this
+
+1. Implement `IDataspinListener` inteface into your class 
+
+Eg. `public class AnalyticsActivity extends ActionBarActivity implements IDataspinListener { … }`
+
+2. Implement following override functions
+```
+void OnUserRegistered(String uuid);
+void OnDeviceRegistered();
+void OnSessionStarted();
+void OnSessionEnded();
+void OnItemPurchased(DataspinItem item);
+void OnEventRegistered(DataspinEvent event);
+void OnItemsListReceived(List<DataspinItem> itemsList);
+void OnEventsListReceived(List<DataspinEvent> eventsList);
+void OnError(DataspinError error);
+```
+
+3. Create new instance of DataspinManager. You do that simply by this: `new DataspinManager(this)`
+
+Once you've done these, you are ready to make your first connections to Dataspin.io server
 
 ###Registering User and Device
 
