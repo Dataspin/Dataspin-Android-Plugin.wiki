@@ -33,32 +33,27 @@ Eg. `DataspinManager.Instance().SetApiKey("hyperbees", "abcdabcdabcdabcdabcdabcd
 
 Once you've done these, you are ready to make your first connections to Dataspin.io server
 
-###Registering User and Device
+#####Example Code
 
-For all user's purchases, events and actions to be registered, first we need user and device in the Dataspin database. You simply need to insert the following and specify the relevant parametres: 
-
-`DataspinManager.Instance().RegisterUser(string name, string surname, string email, string google_plus_id, string facebook_id);`
-
-Ex.
-
-`DataspinManager.Instance.RegisterUser("John", "Appleseed", "john@ds.io", null, null);`
-
-As soon as a user gets registered, their device needs to be registered too. To do that, we need to know when the user was successfully registered and fire `void DataspinManager.Instance().RegisterDevice(string notification_id)`.
-
-To register device, you need to check when user was successfuly registered and register device. You do that simply:
+If you're stuck or don't know how to implement these steps, here is handful piece of code which illustrates whole process.
 
 ```
-public class YourClass implements IDataspinListener {
-    YourClass() {
+public class AnalyticsActivity extends ActionBarActivity implements IDataspinListener {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
         new DataspinManager(this);
+        DataspinManager.Instance().SetApiKey("hyperbees", "43ea8f0b9db51c481d75db81d402cf68c6988f08", "1.0", true, this.getApplicationContext());
+
+    @Override
+    public void OnUserRegistered(String user_uuid) {
+        DataspinManager.Instance().RegisterDevice(null);
     }
 
     @Override
     public void OnDeviceRegistered() {
-        Log.i("YourClass", "Device registered!");
-        DataspinManager.Instance().RegisterDevice("<notification_id_goes_here>");
+        Log.i("AnalyticsActivity", "Device registered!");
     }
-    …
 }
 ```
 
