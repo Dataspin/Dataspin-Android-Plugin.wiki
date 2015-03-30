@@ -1,0 +1,9 @@
+###Welcome to the Dataspin SDK for Android wiki
+
+This repository contains the Dataspin SDK for Android applications and games. The Dataspin SDK gives you oportunity to measure almost everything in your game, track your players' progress and monetize your game in better way. The current version works with every platform.
+
+In order to use Dataspin, **you need a developer secret/API Key**. To get it, please sign up at [Dataspin](http://dataspin.io/signup).
+
+*Note: If you're upgrading from an earlier version, please refer to the [Change Log](https://github.com/Dataspin/Dataspin_2.0-Unity-Plugin/wiki/Change-Log) for upgrade instructions.*
+
+## Let's get started: [Getting Started](https://github.com/Dataspin/Dataspin_2.0-Unity-Plugin/wiki/Getting-Started)
