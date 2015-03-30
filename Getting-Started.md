@@ -2,7 +2,6 @@ This document will walk you through a basic Dataspin Analytics SDK integration. 
 
 * [Download and Installation](https://github.com/Precel/Dataspin_2.0-Unity-Plugin/wiki/Getting-Started#download-and-installation)
     + [Installing the Unity plugin](https://github.com/Precel/Dataspin_2.0-Unity-Plugin/wiki/Getting-Started#installing-the-unity-plugin)
-    + [Using Dataspin Analytics SDK](https://github.com/Dataspin/Dataspin_2.0-Unity-Plugin/wiki/Using-Dataspin-Analytics-SDK)
 
 ***
 
