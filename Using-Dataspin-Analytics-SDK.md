@@ -64,22 +64,4 @@ public class YourClass implements IDataspinListener {
 
 **It's mandatory to use this function at the beginning of the Dataspin Analytics SDK lifecycle after registering user and before starting session**
 
-###Starting Session
-As soon as user and device are registered we can start session: 
-```
-using Dataspin;
-...
-private void OnEnable() {
-    DataspinManager.OnDeviceRegistered += OnDeviceRegistered;
-}
-private void OnDisable() {
-    DataspinManager.OnDeviceRegistered -= OnDeviceRegistered;
-}
-private void OnDeviceRegistered(string device_uuid) {
-    DataspinManager.Instance.StartSession();
-}
-```
-
-From now on the server is recording session data and we can move on to other requests.
-
-## Next: [Using Dataspin Analytics SDK](https://github.com/Dataspin/Dataspin_2.0-Unity-Plugin/wiki/Using-Dataspin-Analytics-SDK)
+## Next: [Basic Requests](https://github.com/Dataspin/Dataspin-Android-Plugin/wiki/Basic-Requests)
