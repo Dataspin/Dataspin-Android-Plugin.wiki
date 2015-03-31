@@ -19,8 +19,8 @@ public class YourClass implements IDataspinListener {
     }
 
     @Override
-    public void OnDeviceRegistered() {
-        Log.i("YourClass", "Device registered!");
+    public void OnUserRegistered() {
+        Log.i("YourClass", "User registered!");
         DataspinManager.Instance().RegisterDevice("<notification_id_goes_here>");
     }
     …
