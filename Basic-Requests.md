@@ -34,4 +34,31 @@ As soon as user and device are registered we can start session. To do that simpl
 
 As soon as interface function `void OnSessionStarted();` is triggered server is recording session data and we can move on to other requests.
 
+At this point your code should look something like this:
+```
+public class YourClass implements IDataspinListener {
+    YourClass() {
+        new DataspinManager(this);
+    }
+
+    @Override
+    public void OnUserRegistered(String user_uuid) {
+        Log.i("YourClass", "User registered!");
+        DataspinManager.Instance().RegisterDevice("<notification_id_goes_here>");
+    }
+    @Override
+    public void OnDeviceRegistered() {
+        Log.i("YourClass", "Device registered!");
+        DataspinManager.Instance().StartSession();
+    }
+    @Override
+    public void OnSessionStarted() {
+        Log.i("YourClass", "Session Started!");
+        // From this point we can start doing tracking requests
+    }
+    …
+}
+```
+
+
 ## Next: [Using Dataspin Analytics SDK](https://github.com/Dataspin/Dataspin_2.0-Unity-Plugin/wiki/Using-Dataspin-Analytics-SDK)
