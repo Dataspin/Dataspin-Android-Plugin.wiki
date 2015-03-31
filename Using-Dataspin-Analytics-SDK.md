@@ -63,89 +63,93 @@ Purchases a desired item. The `item_name ` parameter is mandatory and should be 
 #####Get Items
 `GetItems()`
 
-Starts request for the list of all items available on Dataspin. When data is received, event `<LinkedList<DataspinItem>> OnItemsRetrieved` will be fired.
+Starts request for the list of all items available on Dataspin. When data is received, event `void OnItemsListReceived(List<DataspinItem> itemsList);` will be fired.
 
 
 #####Get Custom Events
 `GetCustomEvents()`
 
-Starts request for the list of all custom events available on Dataspin. When data is received, event `<List<DataspinCustomEvent>> OnCustomEventListRetrieved` will be fired.
+Starts request for the list of all custom events available on Dataspin. When data is received, event `void OnEventsListReceived(List<DataspinEvent> eventsList);` will be fired.
 
 
 ##Listeners
 
-When data is received from server, `DataspinManager` fires an event containing all relevant data. To receive the  data, you must subscribe to the following callbacks. 
+When data is received from server, `IDataspinListener` fires an event containing all relevant data. To receive the  data, you must subscribe to the following callbacks. 
 
 #### Example:
 ```
-using Dataspin;
-...
-private void OnEnable() {
-    DataspinManager.OnSessionStarted += OnSessionStarted;
-}
+public class AnalyticsActivity extends ActionBarActivity implements IDataspinListener {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        new DataspinManager(this);
+        DataspinManager.Instance().SetApiKey("hyperbees", "43ea8f0b9db51c481d75db81d402cf68c6988f08", "1.0", true, this.getApplicationContext());
 
-private void OnDisable() {
-    DataspinManager.OnSessionStarted -= OnSessionStarted;
-}
+    @Override
+    public void OnUserRegistered(String user_uuid) {
+        DataspinManager.Instance().RegisterDevice(null);
+    }
 
-private void OnSessionStarted() {
-    Debug.Log("Session started!");
+    @Override
+    public void OnDeviceRegistered() {
+        Log.i("AnalyticsActivity", "Device registered!");
+    }
 }
 ```
 
-#### DataspinManager exposes the following events:
+#### IDataspinListener exposes the following events:
 
 #####On User Registered
-`public static event Action<string> OnUserRegistered;`
+`void OnUserRegistered(String user_uuid);`
 
 Fired when user is registered successfully. Contains Dataspin user_uuid.
 
 ***
 
 #####On Device Registered
-`public static event Action<string> OnDeviceRegistered;`
+`void OnDeviceRegistered();`
 
-Fired when device is registered successfully. Contains Dataspin device_uuid.
+Fired when device is registered successfully.
 
 ***
 
 #####On Session Started
-`public static event Action OnSessionStarted;`
+`void OnSessionStarted();`
 
 Fired when session is started.
 
 ***
 
 #####On Event Registered
-`public static event Action OnEventRegistered`
+`void OnEventRegistered(DataspinEvent event);`
 
 Fired when event has been registered successfully.
 
 ***
 
 #####On Item Purchased
-`public static event Action<DataspinItem> OnItemPurchased`
+`void OnItemPurchased(DataspinItem item);`
 
 Fired when item has been purchased successfully. Contains `DataspinItem` just purchased.
 
 ***
 
 #####On Items Retrieved
-`public static event Action<List<DataspinItem>> OnItemsRetrieved`
+`void OnItemsListReceived(List<DataspinItem> itemsList)`
 
 Fired when the list of items has been fetched from server. Contains list of `DataspinItem`s available for purchase.
 
 ***
 
 #####On Custom Events Retrieved
-`public static event Action<List<DataspinCustomEvent>> OnCustomEventsRetrieved;`
+`void OnEventsListReceived(List<DataspinEvent> eventsList);`
 
 Fired when the list of custom events has been fetched from server. Contains list of `DataspinCustomEvent`s.
 
 ***
 
 #####On Error Occurred
-`public static event Action<DataspinError> OnErrorOccured;`
+`void OnError(DataspinError error);`
 
 Fired when something went wrong with client<->server communication. Contains DataspinError with all information about the error.
 
